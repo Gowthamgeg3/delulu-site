@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELULU ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff4e78,#ff6a88);
+    overflow:hidden;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    padding:40px 30px;
+    border-radius:20px;
+    width:min(380px,90vw);
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+}
+
+/* NAME */
+
+.name{
+    font-size:26px;
+    font-weight:bold;
+    color:#ff3d6d;
+}
+
+/* GIF */
+
+.gif{
+    width:210px; /* smaller BEFORE */
+    max-width:75vw;
+    border-radius:12px;
+}
+
+/* QUESTION */
+
+.question{
+    font-size:26px;
+    font-weight:bold;
+    color:#ff3d6d;
+}
+
+/* BUTTON ROW */
+
+.btn-row{
+    display:flex;
+    gap:18px;
+    margin-top:10px;
+}
+
+/* BUTTONS */
+
+button{
+    padding:12px 26px;
+    border:none;
+    border-radius:40px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+/* YES */
+
+#yesBtn{
+    background:#ff3d6d;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+/* NO */
+
+#noBtn{
+    background:#eee;
+}
+
+/* FLOAT HEART */
+
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,.7);
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="name">Hi DELULU ❤️</div>
+
+<!-- BEFORE YES GIF -->
+<img class="gif"
+src="https://image2url.com/r2/default/gifs/1770525824833-12359de0-2c12-4388-a7e7-0d8fd83a79e1.gif">
+
+<div class="question">Will you be mine? 💕</div>
+
+<div class="btn-row">
+    <button id="yesBtn">YES 😍</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+</div>
+
+
+<script>
+
+/* RUNAWAY NO BUTTON */
+
+const phrases = [
+"Please don't 😢",
+"Stay with me ❤️",
+"I’ll cook for you 🍜",
+"I’ll buy you chocolate 🍫",
+"You're my favorite human 🥺",
+"Okay last chance 😭"
+];
+
+let phraseIndex = 0;
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo(){
+
+    noBtn.innerText = phrases[phraseIndex];
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=randomX+"px";
+    noBtn.style.top=randomY+"px";
+}
+
+
+/* YES SCREEN — BIGGER GIF 💘 */
+
+document.getElementById("yesBtn").onclick = () => {
+
+document.body.innerHTML = `
+
+<div style="
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4e78,#ff6a88);
+color:white;
+font-family:Segoe UI;
+text-align:center;
+">
+
+<h1 style="font-size:48px;">YAYYYYY!!! 💖🥳</h1>
+
+<img src="https://image2url.com/r2/default/gifs/1770524539593-76ecb7e4-2e7c-4ccb-9e6e-f93c288ce33b.gif"
+style="width:260px;margin:20px 0;border-radius:14px;">
+
+<h2>Best decision ever 😌❤️</h2>
+
+</div>
+`;
+};
+
+
+/* FLOAT HEARTS */
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
